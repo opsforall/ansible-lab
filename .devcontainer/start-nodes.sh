@@ -14,7 +14,8 @@ sudo iptables-legacy -P FORWARD ACCEPT 2>/dev/null || true
 if docker container inspect node01 node02 >/dev/null 2>&1; then
   docker start node01 node02 >/dev/null || exit 1
 else
-  docker compose up -d --build || { echo "Échec de création des machines"; exit 1; }
+  # --no-recreate : si une seule machine manque, l'autre garde son travail
+  { docker build -t ansible-lab-node node && docker compose up -d --no-recreate; } || { echo "Échec de création des machines"; exit 1; }
 fi
 
 # Noms des machines (le fichier est remis à zéro à chaque démarrage)
