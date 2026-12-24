@@ -2,8 +2,8 @@
 name: ansible-lab
 
 x-node: &node
-  build: ./node
-  image: ansible-lab-node
+  image: ansible-lab-node   # construite par start-nodes.sh
+  pull_policy: never
   privileged: true   # nécessaire à systemd
   cgroup: private
   tmpfs:

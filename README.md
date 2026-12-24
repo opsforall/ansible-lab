@@ -24,7 +24,7 @@ Mot de passe : `ansible`. Il ne sert que dans ce lab : les machines ne sont joig
 
 ## Ouvrir une application dans le navigateur
 
-Le port 80 des machines apparaît dans l'onglet **Ports** de VS Code : 8081 pour `node01`, 8082 pour `node02`.
+Le port 80 des machines apparaît dans l'onglet **Ports** de VS Code : 8081 pour `node01`, 8082 pour `node02`. La page s'affiche quand un serveur web est installé sur la machine.
 
 ## Repartir de zéro
 
