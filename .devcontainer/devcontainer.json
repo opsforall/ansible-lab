@@ -1,0 +1,25 @@
+{
+  "name": "Ansible Lab (poste de contrôle + node01 + node02)",
+  "image": "mcr.microsoft.com/devcontainers/base:noble",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "version": "latest",
+      "moby": false
+    }
+  },
+  "hostRequirements": {
+    "cpus": 2,
+    "memory": "8gb"
+  },
+  "postStartCommand": "bash .devcontainer/start-nodes.sh",
+  "forwardPorts": [8081, 8082],
+  "portsAttributes": {
+    "8081": { "label": "node01 (port 80)", "onAutoForward": "silent" },
+    "8082": { "label": "node02 (port 80)", "onAutoForward": "silent" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["redhat.vscode-yaml"]
+    }
+  }
+}
